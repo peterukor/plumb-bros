@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Request Supplies — PlumbBros{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="ppp-card">
+            <fieldset>
+                <legend><h2 class="ppp-legend">Request Supplies</h2></legend>
+
+                <div id="statusMessage"></div>
+
+                <form id="suppliesForm" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                    <div class="mb-3">
+                        <label for="supplies_needed" class="form-label fw-bold">Supplies Needed</label>
+                        <input type="text" class="form-control" id="supplies_needed" name="supplies_needed"
+                               placeholder="Describe the supplies needed" maxlength="200" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="supply_status" class="form-label fw-bold">Supply Status</label>
+                        <select class="form-select" id="supply_status" name="supply_status" required>
+                            <option value="">Select Status</option>
+                            <option value="With Plumber">With Plumber</option>
+                            <option value="On Order">On Order</option>
+                        </select>
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="receive_date" class="form-label fw-bold">
+                            Expected / Receive Date <span class="text-white-50">(optional)</span>
+                        </label>
+                        <input type="date" class="form-control" id="receive_date" name="receive_date" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="service_id" class="form-label fw-bold">Service Appointment ID</label>
+                        <!--
+                            service_id is pre-filled if the plumber just booked an appointment.
+                            The {{ service_id }} value comes from the route (passed in the URL).
+                        -->
+                        <input type="text" class="form-control" id="service_id" name="service_id"
+                               placeholder="Enter the appointment ID" value="{{ service_id }}" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn ppp-btn-submit px-4">Submit Request</button>
+                        <button type="reset" class="btn ppp-btn-reset px-4">Reset</button>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{{ url_for('auth.login') }}" class="btn ppp-btn-home px-4">HOME</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/supplies.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}PlumbBros Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+
+        <div class="ppp-card">
+            <fieldset>
+                <legend><h2 class="ppp-legend">Plumber Login</h2></legend>
+
+                <!--
+                    The form posts to the same URL (auth.login).
+                    Flask-WTF requires the csrf_token hidden field to be present
+                    on all POST forms — this is what prevents CSRF attacks.
+                -->
+                <form id="loginForm" action="{{ url_for('auth.login') }}" method="post" novalidate>
+                    <!-- CSRF protection token — must be in every POST form -->
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                    <div class="mb-3">
+                        <label for="first_name" class="form-label fw-bold">First Name</label>
+                        <input type="text" class="form-control" id="first_name" name="first_name"
+                               placeholder="Enter first name" maxlength="50" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="last_name" class="form-label fw-bold">Last Name</label>
+                        <input type="text" class="form-control" id="last_name" name="last_name"
+                               placeholder="Enter last name" maxlength="50" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-bold">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password" name="password"
+                                   placeholder="Enter your password" maxlength="5" required />
+                            <!-- The toggle button shows/hides the password text -->
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                <img id="togglePasswordIcon"
+                                     src="{{ url_for('static', filename='images/visibility_off.png') }}"
+                                     alt="Toggle password visibility"
+                                     style="height: 1.2rem; width: 1.2rem;" />
+                            </button>
+                        </div>
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="plumber_id" class="form-label fw-bold">Plumber ID</label>
+                        <input type="text" class="form-control" id="plumber_id" name="plumber_id"
+                               placeholder="4-digit ID" pattern="\d{4}"
+                               title="Please enter a 4-digit number" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone_number" class="form-label fw-bold">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone_number" name="phone_number"
+                               placeholder="000-000-0000" pattern="\d{3}-\d{3}-\d{4}"
+                               title="Format: XXX-XXX-XXXX" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email_address" class="form-label fw-bold">Email Address</label>
+                        <input type="email" class="form-control" id="email_address" name="email_address"
+                               placeholder="Enter email (optional)" maxlength="100" />
+                        <!-- This "REQUIRED" label is hidden by default and shown by JS when
+                             the email confirmation checkbox is checked -->
+                        <div class="ppp-req" id="emailRequiredLabel" style="display: none;">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="email_confirm" name="email_confirm" />
+                        <label class="form-check-label" for="email_confirm">
+                            Send Email Confirmation to Customer
+                        </label>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="transaction_type" class="form-label fw-bold text-uppercase">
+                            Select a Transaction Type
+                        </label>
+                        <select class="form-select" id="transaction_type" name="transaction_type" required>
+                            <option value="search">Search Account</option>
+                            <option value="schedule">Book Appointment</option>
+                            <option value="cancel">Cancel Appointment</option>
+                            <option value="request">Request Supplies</option>
+                            <option value="update">Update Customer Records</option>
+                            <option value="create">Create New Account</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn ppp-btn-submit px-4">Submit</button>
+                        <button type="reset" class="btn ppp-btn-reset px-4">Reset</button>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

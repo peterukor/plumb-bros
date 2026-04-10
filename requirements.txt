@@ -1,0 +1,11 @@
+# Python packages required to run this project
+# Install all of them with:  pip install -r requirements.txt
+
+flask==3.0.3           # The web framework
+flask-wtf==1.2.1       # Adds CSRF protection to forms
+python-dotenv==1.0.1   # Reads variables from the .env file
+werkzeug==3.0.3        # Provides password hashing (comes with Flask, listed for clarity)
+
+# For running tests
+pytest==8.2.2
+pytest-flask==1.3.0    # Makes it easier to test Flask apps with pytest

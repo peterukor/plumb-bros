@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel Appointment — PlumbBros{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="ppp-card">
+            <fieldset>
+                <legend><h2 class="ppp-legend">Cancel Service Appointment</h2></legend>
+
+                <div id="statusMessage"></div>
+
+                <!-- Step 1: Enter service ID to look up the appointment -->
+                <form id="lookupForm" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                    <div class="mb-4">
+                        <label for="service_id" class="form-label fw-bold">Service Appointment ID</label>
+                        <input type="text" class="form-control" id="service_id" name="service_id"
+                               placeholder="Enter appointment ID" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <button type="submit" class="btn ppp-btn-submit px-4">Search</button>
+                </form>
+
+                <!-- Step 2: Show appointment details and confirm cancellation button -->
+                <!-- Hidden until a matching appointment is found via AJAX -->
+                <div id="appointmentDetails" style="display: none;" class="mt-4">
+                    <hr />
+                    <h5 class="text-white">Appointment Details</h5>
+                    <p class="text-white"><strong>Customer Name:</strong> <span id="customerName"></span></p>
+                    <p class="text-white"><strong>Service Date:</strong>  <span id="serviceDate"></span></p>
+                    <p class="text-white"><strong>Service Type:</strong>  <span id="serviceType"></span></p>
+                    <p class="text-warning">
+                        <small>Warning: Cancelling will also delete any associated supplies records.</small>
+                    </p>
+                    <button id="cancelButton" type="button" class="btn btn-danger px-4">
+                        Confirm Cancellation
+                    </button>
+                </div>
+            </fieldset>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{{ url_for('auth.login') }}" class="btn ppp-btn-home px-4">HOME</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/appointments.js') }}"></script>
+{% endblock %}

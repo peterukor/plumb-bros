@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+    base.html - The shared layout for every page in the app.
+
+    All other templates "extend" this one using:
+        {% extends "base.html" %}
+
+    This means every page automatically gets:
+      - The Bootstrap CSS and JS (loaded from local vendor files)
+      - jQuery
+      - A navigation bar
+      - Flash message display
+      - The page footer
+
+    Child templates fill in the gaps using "blocks":
+      {% block title %}   - The text in the browser tab
+      {% block content %} - The main body of the page
+      {% block scripts %} - Any page-specific JavaScript
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Peter Ukor" />
+
+    <!-- CSRF token stored in a meta tag so JavaScript can read it for AJAX requests -->
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+
+    <title>{% block title %}PlumbBros{% endblock %}</title>
+
+    <!-- Bootstrap CSS loaded from local vendor folder (works without internet) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" />
+
+    <!-- Our own custom styles on top of Bootstrap -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+    <!-- Browser tab icon -->
+    <link rel="icon" href="{{ url_for('static', filename='images/PPP_icon.png') }}" type="image/x-icon" />
+</head>
+
+<body>
+
+    <!-- ================================================
+         Navigation Bar
+         Shows the app name on the left.
+         If the plumber is logged in: shows their name and a logout button.
+         If not logged in: shows a login link.
+    ================================================ -->
+    <nav class="navbar navbar-dark ppp-navbar">
+        <div class="container-fluid">
+            <!-- App name / brand -->
+            <a class="navbar-brand fw-bold" href="{{ url_for('auth.index') }}">
+                PlumbBros
+            </a>
+
+            <!-- Right side: login/logout -->
+            <div class="d-flex align-items-center">
+                {% if session.get("plumber_id") %}
+                    <!-- Show the logged-in plumber's name -->
+                    <span class="text-white me-3">
+                        Welcome, {{ session.get("plumber_name") }}
+                    </span>
+                    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">
+                        Log Out
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-sm">
+                        Log In
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================================================
+         Flash Messages
+         Flask's flash() function queues messages that
+         appear here exactly once and then disappear.
+         We map Flask categories to Bootstrap alert colors:
+           success -> green
+           danger  -> red
+           warning -> yellow
+           info    -> blue
+    ================================================ -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- ================================================
+         Main Content
+         Each child template fills this block in.
+    ================================================ -->
+    <main class="container mt-4 mb-5">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ================================================
+         Footer
+    ================================================ -->
+    <footer class="text-center py-3 ppp-footer">
+        <small>&copy; 2024 PlumbBros</small>
+    </footer>
+
+    <!-- jQuery — loaded before Bootstrap so Bootstrap can use it if needed -->
+    <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+
+    <!-- Bootstrap JS (bundle includes Popper for dropdowns, tooltips, etc.) -->
+    <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+    <!-- Set up CSRF token on all AJAX requests automatically.
+         Any jQuery $.ajax() call will include X-CSRFToken in its headers.
+         Flask-WTF reads this header to validate the request. -->
+    <script>
+        $.ajaxSetup({
+            beforeSend: function (xhr, settings) {
+                // Only add the token to state-changing requests (not GET/HEAD)
+                var safe_methods = /^(GET|HEAD|OPTIONS|TRACE)$/i;
+                if (!safe_methods.test(settings.type)) {
+                    var csrf_token = $('meta[name="csrf-token"]').attr('content');
+                    xhr.setRequestHeader("X-CSRFToken", csrf_token);
+                }
+            }
+        });
+    </script>
+
+    <!-- Page-specific scripts go here (defined in each child template) -->
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

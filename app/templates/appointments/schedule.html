@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment — PlumbBros{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="ppp-card">
+            <fieldset>
+                <legend><h2 class="ppp-legend">Customer Verification</h2></legend>
+                <p class="text-white mb-3">
+                    Enter the customer's details to confirm they exist in the system
+                    before booking an appointment.
+                </p>
+
+                <div id="statusMessage"></div>
+
+                <form id="scheduleForm" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                    <div class="mb-3">
+                        <label for="first_name" class="form-label fw-bold">Customer First Name</label>
+                        <input type="text" class="form-control" id="first_name" name="first_name"
+                               placeholder="Enter first name" maxlength="50" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="last_name" class="form-label fw-bold">Customer Last Name</label>
+                        <input type="text" class="form-control" id="last_name" name="last_name"
+                               placeholder="Enter last name" maxlength="50" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="customer_id" class="form-label fw-bold">Customer ID</label>
+                        <input type="text" class="form-control" id="customer_id" name="customer_id"
+                               placeholder="4-digit ID" pattern="\d{4}"
+                               title="Please enter a 4-digit number" required />
+                        <div class="ppp-req">REQUIRED</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn ppp-btn-submit px-4">Verify Customer</button>
+                        <button type="reset" class="btn ppp-btn-reset px-4">Reset</button>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{{ url_for('auth.login') }}" class="btn ppp-btn-home px-4">HOME</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/appointments.js') }}"></script>
+{% endblock %}

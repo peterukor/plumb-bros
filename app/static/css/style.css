@@ -1,0 +1,155 @@
+/* ============================================================
+   style.css — Custom Styles for PlumbBros
+
+   This file builds on top of Bootstrap. Only styles that
+   Bootstrap doesn't already handle are defined here.
+   ============================================================ */
+
+
+/* ----------------------------------------------------------
+   Full-page background image
+   The plumber photo covers the entire window and stays
+   fixed in place as the user scrolls.
+   ---------------------------------------------------------- */
+body {
+    background-image: url("../images/PPP_backgroundplumber.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+
+/* ----------------------------------------------------------
+   Navigation Bar
+   Dark blue background to stand out against the photo.
+   ---------------------------------------------------------- */
+.ppp-navbar {
+    background-color: rgba(15, 30, 80, 0.92);
+    padding: 0.75rem 1.5rem;
+}
+
+
+/* ----------------------------------------------------------
+   Card / Form Container
+   Semi-transparent white panel that holds each form.
+   rgba(255, 255, 255, 0.25) means 25% white (mostly see-through).
+   border-radius rounds the corners.
+   ---------------------------------------------------------- */
+.ppp-card {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 24px;
+    backdrop-filter: blur(4px);   /* Blurs the background behind the card */
+}
+
+.ppp-card fieldset {
+    border: 2px solid rgba(12, 18, 110, 0.4);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+
+/* ----------------------------------------------------------
+   Legend / Section Headings
+   ---------------------------------------------------------- */
+.ppp-legend {
+    color: #e9f3ed;
+    font-size: 1.6rem;
+}
+
+
+/* ----------------------------------------------------------
+   "REQUIRED" Label
+   Small bold text that appears next to required fields.
+   ---------------------------------------------------------- */
+.ppp-req {
+    color: #1a0c7a;
+    font-weight: bold;
+    font-size: 0.75rem;
+    margin-top: 3px;
+}
+
+
+/* ----------------------------------------------------------
+   Form Controls
+   Make inputs look clean on top of the transparent background.
+   ---------------------------------------------------------- */
+.form-label {
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #ffffff;
+    border-color: #3a6fd8;
+    box-shadow: 0 0 0 0.2rem rgba(58, 111, 216, 0.35);
+}
+
+
+/* ----------------------------------------------------------
+   Buttons
+   ---------------------------------------------------------- */
+
+/* Green submit button */
+.ppp-btn-submit {
+    background-color: #38b57c;
+    color: #ffffff;
+    border: none;
+    margin-top: 8px;
+}
+.ppp-btn-submit:hover {
+    background-color: #1a7a31;
+    color: #ffffff;
+}
+
+/* Red reset / cancel button */
+.ppp-btn-reset {
+    background-color: #e94949;
+    color: #ffffff;
+    border: none;
+    margin-top: 8px;
+}
+.ppp-btn-reset:hover {
+    background-color: #be3b3b;
+    color: #ffffff;
+}
+
+/* Blue home button */
+.ppp-btn-home {
+    background-color: #1f59aa;
+    color: #ffffff;
+    border: none;
+}
+.ppp-btn-home:hover {
+    background-color: #162585;
+    color: #ffffff;
+}
+
+
+/* ----------------------------------------------------------
+   Data Table (Search Results page)
+   The table itself uses Bootstrap classes, but this adds
+   a white background so it's readable over the photo.
+   ---------------------------------------------------------- */
+.table-responsive {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+
+/* ----------------------------------------------------------
+   Footer
+   ---------------------------------------------------------- */
+.ppp-footer {
+    background-color: rgba(15, 30, 80, 0.85);
+    color: #cccccc;
+    font-size: 0.85rem;
+}

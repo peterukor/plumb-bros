@@ -1,0 +1,33 @@
+# ============================================================
+# .gitignore - Files and folders Git should NOT track
+# ============================================================
+
+# The real .env file contains secrets — never commit it
+.env
+
+# The SQLite database lives here — it's local data, not code
+instance/
+
+# Python cache files — generated automatically, not needed in Git
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment folder — each developer has their own
+venv/
+env/
+.venv/
+
+# macOS system file
+.DS_Store
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor folders
+.vscode/
+.idea/
